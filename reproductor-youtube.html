@@ -446,12 +446,13 @@
 
     const FM_STATIONS = [
       { freq: 96.0,  name: 'LOCA FM',     url: String.fromCharCode(104,116,116,112,115,58,47,47,115,51,46,119,101,52,115,116,114,101,97,109,46,99,111,109,58,50,48,50,48,47,115,116,114,101,97,109,47,108,111,99,97,102,109) },
+      { freq: 100.0, name: 'CADENA 100',  url: String.fromCharCode(104,116,116,112,115,58,47,47,99,97,100,101,110,97,49,48,48,45,99,111,112,101,45,114,114,99,97,115,116,46,102,108,117,109,111,116,105,111,110,46,99,111,109,47,99,111,112,101,47,99,97,100,101,110,97,49,48,48,45,108,111,119,46,109,112,51) },
       { freq: 104.2, name: 'LOS40 DANCE', url: String.fromCharCode(104,116,116,112,115,58,47,47,50,57,48,56,51,46,108,105,118,101,46,115,116,114,101,97,109,116,104,101,119,111,114,108,100,46,99,111,109,47,76,79,83,52,48,95,68,65,78,67,69,46,109,112,51) },
       { freq: 105.7, name: 'FLAIX FM',    url: String.fromCharCode(104,116,116,112,115,58,47,47,115,116,114,101,97,109,46,102,108,97,105,120,102,109,46,99,97,116,47,105,99,101,99,97,115,116) },
       { freq: 106.1, name: 'FLAIXBAC',    url: String.fromCharCode(104,116,116,112,115,58,47,47,115,116,114,101,97,109,46,102,108,97,105,120,98,97,99,46,99,97,116,47,105,99,101,99,97,115,116) }
     ];
 
-    let currentStationIdx = 2;
+    let currentStationIdx = 3;
 
     const heights = Array.of(6,12,8,15,10,16,12,7,14,16,11,8,15,12,7,14,15,9,12,8,15,11,16,13,8,14,10,15,12,8,14,11,15,9,6);
     const waveBg = document.getElementById('wave-bg');
@@ -485,11 +486,11 @@
       const needleX = 12 + ratio * 244;
       tunerNeedle.setAttribute('x', needleX.toFixed(1));
 
-      ['btn-preset-1', 'btn-preset-2', 'btn-preset-3'].forEach((id, idx) => {
+      ['btn-preset-1', 'btn-preset-2', 'btn-preset-3'].forEach((id, pIdx) => {
         const el = document.getElementById(id);
         const rect = el.querySelector('rect');
         const txt = el.querySelector('text');
-        if (idx === currentStationIdx) {
+        if (pIdx + 2 === currentStationIdx) {
           rect.setAttribute('fill', '#0284c7');
           rect.setAttribute('stroke', '#38bdf8');
           txt.setAttribute('fill', '#ffffff');
@@ -641,7 +642,7 @@
       document.getElementById(id).addEventListener('click', (e) => {
         e.stopPropagation();
         if (!isPowerOn) return;
-        currentStationIdx = idx;
+        currentStationIdx = idx + 2;
         playCurrentStation();
       });
     });
