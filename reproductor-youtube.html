@@ -266,9 +266,15 @@
     }
 
     function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.ENDED && isPowerOn) {
+        player.seekTo(0);
+        player.playVideo();
+      }
+
       const isPlaying = event.data === YT.PlayerState.PLAYING;
       document.getElementById('icon-play').style.display = isPlaying ? 'none' : 'block';
       document.getElementById('icon-pause').style.display = isPlaying ? 'block' : 'none';
+
       if (isPlaying) {
         svg.unpauseAnimations();
         const data = player.getVideoData();
