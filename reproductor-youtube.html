@@ -1,1 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reproductor Audio YouTube SVG</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: transparent;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #youtube-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .clickable { cursor: pointer; }
+  </style>
+</head>
+<body>
 
+  <div id="youtube-hidden"><div id="yt-player"></div></div>
+
+  <svg id="svg-player" xmlns="http://w3.org" width="480" height="164" viewBox="0 0 480 164">
+    <defs>
+      <linearGradient id="chassisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#1e2028"/>
+        <stop offset="12%" stop-color="#14151b"/>
+        <stop offset="100%" stop-color="#0b0c10"/>
+      </linearGradient>
+      <linearGradient id="bezelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+        <stop offset="35%" stop-color="#ffffff" stop-opacity="0.06"/>
+        <stop offset="70%" stop-color="#06b6d4" stop-opacity="0.15"/>
+        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.35"/>
+      </linearGradient>
+      <linearGradient id="ledSpectrum" x1="0" y1="88" x2="0" y2="16" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#06b6d4"/>
+        <stop offset="55%" stop-color="#3b82f6"/>
+        <stop offset="82%" stop-color="#8b5cf6"/>
+        <stop offset="100%" stop-color="#f43f5e"/>
+      </linearGradient>
+      <pattern id="ledGrid" width="12" height="5" patternUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="12" height="3.2" fill="#ffffff"/>
+      </pattern>
+      <mask id="ledMask">
+        <rect x="0" y="0" width="110" height="100" fill="url(#ledGrid)"/>
+      </mask>
+      <linearGradient id="waveActive" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#06b6d4"/>
+        <stop offset="100%" stop-color="#60a5fa"/>
+      </linearGradient>
+      <clipPath id="waveProgressClip">
+        <rect id="progress-clip-rect" x="0" y="0" width="0" height="30"/>
+      </clipPath>
+      <filter id="proGlow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="2.8" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Chasis -->
+    <rect x="14" y="14" width="452" height="136" rx="24" fill="url(#chassisGrad)" stroke="url(#bezelGrad)" stroke-width="1.5"/>
+
+    <!-- Analizador LED -->
+    <g transform="translate(32, 30)">
+      <rect width="108" height="104" rx="14" fill="#07080b" stroke="#232631" stroke-width="1.2"/>
+      <g mask="url(#ledMask)" filter="url(#proGlow)">
+        <rect x="22" y="0" width="6.5" height="6" fill="url(#ledSpectrum)" transform="translate(0, 88) scale(1, -1)">
+          <animate attributeName="height" values="18;54;28;64;18" dur="0.72s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="31.5" y="0" width="6.5" height="6" fill="url(#ledSpectrum)" transform="translate(0, 88) scale(1, -1)">
+          <animate attributeName="height" values="42;20;68;32;42" dur="0.58s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="41" y="0" width="6.5" height="6" fill="url(#ledSpectrum)" transform="translate(0, 88) scale(1, -1)">
+          <animate attributeName="height" values="62;30;72;24;62" dur="0.82s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="50.5" y="0" width="6.5" height="6" fill="url(#ledSpectrum)" transform="translate(0, 88) scale(1, -1)">
+          <animate attributeName="height" values="70;36;64;28;70" dur="0.65s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="60" y="0" width="6.5" height="6" fill="url(#ledSpectrum)" transform="translate(0, 88) scale(1, -1)">
+          <animate attributeName="height" values="35;68;25;58;35" dur="0.61s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="69.5" y="0" width="6.5" height="6" fill="url(#ledSpectrum)" transform="translate(0, 88) scale(1, -1)">
+          <animate attributeName="height" values="52;22;60;30;52" dur="0.77s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="79" y="0" width="6.5" height="6" fill="url(#ledSpectrum)" transform="translate(0, 88) scale(1, -1)">
+          <animate attributeName="height" values="26;52;18;44;26" dur="0.86s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="88.5" y="0" width="6.5" height="6" fill="url(#ledSpectrum)" transform="translate(0, 88) scale(1, -1)">
+          <animate attributeName="height" values="16;40;14;34;16" dur="0.69s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+      <text x="54" y="98" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="6.5">YOUTUBE AUDIO</text>
+    </g>
+
+    <!-- Metadatos y Waveform -->
+    <g transform="translate(156, 32)">
+      <rect x="0" y="0" width="52" height="14" rx="4" fill="#ef4444" fill-opacity="0.15" stroke="#ef4444" stroke-width="0.7"/>
+      <text x="26" y="9.5" text-anchor="middle" fill="#f87171" font-family="monospace" font-size="7" font-weight="bold">YT STREAM</text>
+
+      <text id="track-title" x="0" y="34" fill="#ffffff" font-size="14" font-weight="700">Cargando pista...</text>
+      <text id="track-author" x="0" y="50" fill="#9ca3af" font-size="11">YouTube Audio</text>
+
+      <g id="wave-container" class="clickable" transform="translate(0, 62)">
+        <rect x="0" y="0" width="189" height="28" fill="transparent"/>
+        <g id="wave-bg" fill="#262936"></g>
+        <g id="wave-fg" fill="url(#waveActive)" clip-path="url(#waveProgressClip)"></g>
+        <line id="playhead" x1="0" y1="0" x2="0" y2="28" stroke="#ffffff" stroke-width="1.2"/>
+      </g>
+
+      <text id="time-current" x="0" y="102" fill="#22d3ee" font-family="monospace" font-size="9" font-weight="bold">00:00</text>
+      <text id="time-total" x="189" y="102" text-anchor="end" fill="#6b7280" font-family="monospace" font-size="9">00:00</text>
+    </g>
+
+    <!-- Controles y Volumen -->
+    <g transform="translate(360, 32)">
+      <g id="btn-play-pause" class="clickable">
+        <circle cx="48" cy="21" r="20" fill="#06b6d4" fill-opacity="0.15"/>
+        <circle cx="48" cy="21" r="16" fill="url(#waveActive)" filter="url(#proGlow)"/>
+        <polygon id="icon-play" points="45,15 45,27 55,21" fill="#07080b"/>
+        <g id="icon-pause" fill="#07080b" style="display:none;">
+          <rect x="43" y="15" width="3.2" height="12" rx="1"/>
+          <rect x="49.5" y="15" width="3.2" height="12" rx="1"/>
+        </g>
+      </g>
+
+      <g transform="translate(0, 58)">
+        <rect x="-2" y="-6" width="96" height="36" rx="10" fill="#0b0c10" stroke="#1f232e" stroke-width="1"/>
+        <text x="5" y="5" fill="#6b7280" font-family="monospace" font-size="7" font-weight="bold">VOL</text>
+        <text id="vol-text" x="86" y="5" text-anchor="end" fill="#22d3ee" font-family="monospace" font-size="7.5" font-weight="bold">80%</text>
+        
+        <g id="vol-bar" class="clickable" transform="translate(10, 12)">
+          <rect x="0" y="0" width="76" height="10" fill="transparent"/>
+          <rect x="0" y="3" width="76" height="4" rx="2" fill="#1f2937"/>
+          <rect id="vol-fill" x="0" y="3" width="60.8" height="4" rx="2" fill="url(#waveActive)"/>
+          <circle id="vol-knob" cx="60.8" cy="5" r="4.2" fill="#f9fafb" stroke="#06b6d4" stroke-width="1.5"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <script>
+    const ytTag = document.createElement('script');
+    ytTag.src = 'https:' + '//www.youtube.com/' + 'iframe_api';
+    document.head.appendChild(ytTag);
+  </script>
+
+  <script>
+    const YOUTUBE_VIDEO_ID = 'cLioAz_fQ-w'; 
+
+    const heights = Array.of(8,16,12,22,14,24,18,10,20,26,16,12,22,18,10,20,24,14,18,12,22,16,26,20,12,18,14,22,16,10,14,8);
+    const waveBg = document.getElementById('wave-bg');
+    const waveFg = document.getElementById('wave-fg');
+    heights.forEach((h, i) => {
+      const y = (28 - h) / 2;
+      const rect = `<rect x="${i * 6}" y="${y}" width="3" height="${h}" rx="1.5"/>`;
+      waveBg.innerHTML += rect;
+      waveFg.innerHTML += rect;
+    });
+
+    const svg = document.getElementById('svg-player');
+    svg.pauseAnimations();
+
+    let player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('yt-player', {
+        height: '1',
+        width: '1',
+        videoId: YOUTUBE_VIDEO_ID,
+        playerVars: {
+          'playsinline': 1,
+          'origin': window.location.origin
+        },
+        events: {
+          'onReady': onPlayerReady,
+          'onStateChange': onPlayerStateChange
+        }
+      });
+    }
+
+    function onPlayerReady() {
+      player.setVolume(80);
+      const data = player.getVideoData();
+      if (data && data.title) {
+        document.getElementById('track-title').textContent = data.title.slice(0, 24) + (data.title.length > 24 ? '...' : '');
+        document.getElementById('track-author').textContent = data.author || 'YouTube Audio';
+      }
+      setInterval(updateProgress, 500);
+    }
+
+    function onPlayerStateChange(event) {
+      const isPlaying = event.data === YT.PlayerState.PLAYING;
+      document.getElementById('icon-play').style.display = isPlaying ? 'none' : 'block';
+      document.getElementById('icon-pause').style.display = isPlaying ? 'block' : 'none';
+      if (isPlaying) {
+        svg.unpauseAnimations();
+        const data = player.getVideoData();
+        if (data && data.title) {
+          document.getElementById('track-title').textContent = data.title.slice(0, 24) + (data.title.length > 24 ? '...' : '');
+          document.getElementById('track-author').textContent = data.author;
+        }
+      } else {
+        svg.pauseAnimations();
+      }
+    }
+
+    document.getElementById('btn-play-pause').addEventListener('click', () => {
+      if (!player) return;
+      if (player.getPlayerState() === YT.PlayerState.PLAYING) {
+        player.pauseVideo();
+      } else {
+        player.playVideo();
+      }
+    });
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateProgress() {
+      if (!player || typeof player.getDuration !== 'function') return;
+      const cur = player.getCurrentTime();
+      const dur = player.getDuration();
+      if (dur > 0) {
+        const px = (cur / dur) * 189;
+        document.getElementById('progress-clip-rect').setAttribute('width', px);
+        document.getElementById('playhead').setAttribute('x1', px);
+        document.getElementById('playhead').setAttribute('x2', px);
+        document.getElementById('time-current').textContent = formatTime(cur);
+        document.getElementById('time-total').textContent = formatTime(dur);
+      }
+    }
+
+    document.getElementById('wave-container').addEventListener('click', (e) => {
+      if (!player || typeof player.getDuration !== 'function') return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      player.seekTo(ratio * player.getDuration(), true);
+    });
+
+    document.getElementById('vol-bar').addEventListener('click', (e) => {
+      if (!player || typeof player.setVolume !== 'function') return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const vol = Math.round(ratio * 100);
+      player.setVolume(vol);
+      document.getElementById('vol-fill').setAttribute('width', ratio * 76);
+      document.getElementById('vol-knob').setAttribute('cx', ratio * 76);
+      document.getElementById('vol-text').textContent = `${vol}%`;
+    });
+  </script>
+</body>
+</html>
