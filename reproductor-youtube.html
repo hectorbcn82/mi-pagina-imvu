@@ -246,16 +246,30 @@
       player.seekTo(ratio * player.getDuration(), true);
     });
 
-    document.getElementById('vol-bar').addEventListener('click', (e) => {
+    const volBar = document.getElementById('vol-bar');
+    let isDraggingVol = false;
+
+    function updateVolumeFromEvent(e) {
       if (!player || typeof player.setVolume !== 'function') return;
-      const rect = e.currentTarget.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const rect = volBar.getBoundingClientRect();
+      const clientX = e.touches ? e.touches.clientX : e.clientX;
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const vol = Math.round(ratio * 100);
+      
+      player.unMute();
       player.setVolume(vol);
       document.getElementById('vol-fill').setAttribute('width', ratio * 76);
       document.getElementById('vol-knob').setAttribute('cx', ratio * 76);
       document.getElementById('vol-text').textContent = `${vol}%`;
-    });
+    }
+
+    volBar.addEventListener('mousedown', (e) => { isDraggingVol = true; updateVolumeFromEvent(e); });
+    window.addEventListener('mousemove', (e) => { if (isDraggingVol) updateVolumeFromEvent(e); });
+    window.addEventListener('mouseup', () => { isDraggingVol = false; });
+
+    volBar.addEventListener('touchstart', (e) => { isDraggingVol = true; updateVolumeFromEvent(e); }, { passive: true });
+    window.addEventListener('touchmove', (e) => { if (isDraggingVol) updateVolumeFromEvent(e); }, { passive: true });
+    window.addEventListener('touchend', () => { isDraggingVol = false; });
   </script>
 </body>
 </html>
