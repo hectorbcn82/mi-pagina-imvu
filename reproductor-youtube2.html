@@ -295,12 +295,12 @@
       <g transform="translate(292, 14)">
         <text x="33" y="10" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="7" letter-spacing="0.8">TUNING</text>
         <g id="btn-freq-prev" class="clickable" transform="translate(0, 18)">
-          <rect id="tuning-prev-box" width="30" height="28" rx="5" fill="#181a20" stroke="#323640" stroke-width="1"/>
-          <polygon id="tuning-prev-arrow" class="power-target" points="18,9 18,19 10,14" fill="#64748b"/>
+          <rect id="tuning-prev-box" width="30" height="28" rx="5" fill="#181a20" stroke="#38bdf8" stroke-width="1"/>
+          <polygon id="tuning-prev-arrow" class="power-target" points="18,9 18,19 10,14" fill="#38bdf8" filter="url(#iceGlow)"/>
         </g>
         <g id="btn-freq-next" class="clickable" transform="translate(36, 18)">
-          <rect id="tuning-next-box" width="30" height="28" rx="5" fill="#181a20" stroke="#323640" stroke-width="1"/>
-          <polygon id="tuning-next-arrow" class="power-target" points="12,9 12,19 20,14" fill="#64748b"/>
+          <rect id="tuning-next-box" width="30" height="28" rx="5" fill="#181a20" stroke="#38bdf8" stroke-width="1"/>
+          <polygon id="tuning-next-arrow" class="power-target" points="12,9 12,19 20,14" fill="#38bdf8" filter="url(#iceGlow)"/>
         </g>
         <text x="33" y="62" text-anchor="middle" fill="#6b7280" font-family="monospace" font-size="6.5">AUTO SCAN</text>
       </g>
@@ -583,7 +583,6 @@
 
       radioAudio.play().then(() => {
         isRadioPlaying = true;
-        setTuningLights(true);
         radioStatus.textContent = 'ON AIR';
         radioStatus.setAttribute('fill', '#10b981');
         streamBadge.textContent = 'LIVE RADIO FM';
@@ -636,7 +635,6 @@
         radioAudio.removeAttribute('src');
         radioAudio.load();
         isRadioPlaying = false;
-        setTuningLights(false);
         radioStatus.textContent = 'OFF';
         radioStatus.setAttribute('fill', '#64748b');
       }
@@ -649,6 +647,7 @@
       document.getElementById('icon-play').style.display = 'block';
       document.getElementById('icon-pause').style.display = 'none';
     }
+
     function onPlayerStateChange(event) {
       if (event.data === YT.PlayerState.ENDED && isPowerOn) {
         player.seekTo(0);
@@ -797,6 +796,7 @@
         powerRing.setAttribute('stroke', '#38bdf8');
         powerLine.setAttribute('stroke', '#38bdf8');
         if (playPauseBox) playPauseBox.setAttribute('stroke', '#38bdf8');
+        setTuningLights(true);
       } else {
         stopYouTube();
         stopRadio();
