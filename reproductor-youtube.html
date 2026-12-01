@@ -397,50 +397,81 @@
       </g>
     </g>
 
-    <!-- ================= ALTAVOZ IZQUIERDO ================= -->
+    <!-- ================= ALTAVOZ IZQUIERDO CON AROS DE NEÓN ================= -->
     <g transform="translate(16, 14)" filter="url(#dropShadow)">
       <rect width="126" height="472" rx="14" fill="url(#matteBlack)" stroke="#343740" stroke-width="1.2"/>
       <rect x="8" y="8" width="110" height="456" rx="10" fill="url(#speakerMesh)" stroke="#111215" stroke-width="1"/>
+
+      <!-- Tweeter superior + Aro Neón -->
       <circle cx="63" cy="68" r="20" fill="#121316" opacity="0.7"/>
+      <circle cx="63" cy="68" r="21.5" fill="none" stroke="#38bdf8" stroke-width="1.6" filter="url(#iceGlow)" class="power-target"/>
       <circle cx="63" cy="68" r="9" fill="#23262e" opacity="0.85"/>
+
+      <!-- Woofer medio + Aro Neón vibrante -->
       <circle cx="63" cy="190" r="38" fill="#101114" stroke="#22252c" stroke-width="2" opacity="0.85">
         <animate attributeName="r" values="38;39.5;37.5;39;38" dur="0.45s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="63" cy="190" r="40.5" fill="none" stroke="#38bdf8" stroke-width="2" filter="url(#iceGlow)" class="power-target">
+        <animate attributeName="r" values="40.5;42;40;41.5;40.5" dur="0.45s" repeatCount="indefinite"/>
       </circle>
       <circle cx="63" cy="190" r="14" fill="#1e2026" opacity="0.9">
         <animate attributeName="r" values="14;15.2;13.8;14.8;14" dur="0.45s" repeatCount="indefinite"/>
       </circle>
+
+      <!-- Subwoofer inferior + Aro Neón vibrante -->
       <circle cx="63" cy="338" r="44" fill="#101114" stroke="#22252c" stroke-width="2" opacity="0.85">
         <animate attributeName="r" values="44;46;43.5;45.5;44" dur="0.45s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="63" cy="338" r="46.5" fill="none" stroke="#38bdf8" stroke-width="2.2" filter="url(#iceGlow)" class="power-target">
+        <animate attributeName="r" values="46.5;48.5;46;48;46.5" dur="0.45s" repeatCount="indefinite"/>
       </circle>
       <circle cx="63" cy="338" r="16" fill="#1e2026" opacity="0.9">
         <animate attributeName="r" values="16;17.5;15.8;17;16" dur="0.45s" repeatCount="indefinite"/>
       </circle>
+
+      <!-- Placa H esquina inferior izquierda -->
       <rect x="18" y="442" width="14" height="14" rx="3" fill="#272a32" stroke="#3f434e" stroke-width="0.6"/>
       <text x="25" y="452" text-anchor="middle" fill="#9ca3af" font-family="serif" font-size="10" font-weight="bold">H</text>
     </g>
 
-    <!-- ================= ALTAVOZ DERECHO ================= -->
+    <!-- ================= ALTAVOZ DERECHO CON AROS DE NEÓN ================= -->
     <g transform="translate(538, 14)" filter="url(#dropShadow)">
       <rect width="126" height="472" rx="14" fill="url(#matteBlack)" stroke="#343740" stroke-width="1.2"/>
       <rect x="8" y="8" width="110" height="456" rx="10" fill="url(#speakerMesh)" stroke="#111215" stroke-width="1"/>
+
+      <!-- Tweeter superior + Aro Neón -->
       <circle cx="63" cy="68" r="20" fill="#121316" opacity="0.7"/>
+      <circle cx="63" cy="68" r="21.5" fill="none" stroke="#38bdf8" stroke-width="1.6" filter="url(#iceGlow)" class="power-target"/>
       <circle cx="63" cy="68" r="9" fill="#23262e" opacity="0.85"/>
+
+      <!-- Woofer medio + Aro Neón vibrante -->
       <circle cx="63" cy="190" r="38" fill="#101114" stroke="#22252c" stroke-width="2" opacity="0.85">
         <animate attributeName="r" values="38;39.5;37.5;39;38" dur="0.45s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="63" cy="190" r="40.5" fill="none" stroke="#38bdf8" stroke-width="2" filter="url(#iceGlow)" class="power-target">
+        <animate attributeName="r" values="40.5;42;40;41.5;40.5" dur="0.45s" repeatCount="indefinite"/>
       </circle>
       <circle cx="63" cy="190" r="14" fill="#1e2026" opacity="0.9">
         <animate attributeName="r" values="14;15.2;13.8;14.8;14" dur="0.45s" repeatCount="indefinite"/>
       </circle>
+
+      <!-- Subwoofer inferior + Aro Neón vibrante -->
       <circle cx="63" cy="338" r="44" fill="#101114" stroke="#22252c" stroke-width="2" opacity="0.85">
         <animate attributeName="r" values="44;46;43.5;45.5;44" dur="0.45s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="63" cy="338" r="46.5" fill="none" stroke="#38bdf8" stroke-width="2.2" filter="url(#iceGlow)" class="power-target">
+        <animate attributeName="r" values="46.5;48.5;46;48;46.5" dur="0.45s" repeatCount="indefinite"/>
       </circle>
       <circle cx="63" cy="338" r="16" fill="#1e2026" opacity="0.9">
         <animate attributeName="r" values="16;17.5;15.8;17;16" dur="0.45s" repeatCount="indefinite"/>
       </circle>
+
+      <!-- Placa H esquina inferior derecha -->
       <rect x="94" y="442" width="14" height="14" rx="3" fill="#272a32" stroke="#3f434e" stroke-width="0.6"/>
       <text x="101" y="452" text-anchor="middle" fill="#9ca3af" font-family="serif" font-size="10" font-weight="bold">H</text>
     </g>
   </svg>
+
   <script>
     const ytTag = document.createElement('script');
     ytTag.src = String.fromCharCode(104,116,116,112,115,58,47,47,119,119,119,46,121,111,117,116,117,98,101,46,99,111,109,47,105,102,114,97,109,101,95,97,112,105);
