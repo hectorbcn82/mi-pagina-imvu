@@ -111,11 +111,11 @@
       <rect width="372" height="156" rx="10" fill="url(#brushedMetal)" stroke="#3b3f4a" stroke-width="1.3"/>
       <line x1="10" y1="2" x2="362" y2="2" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
 
-      <!-- Botón Power -->
-      <g transform="translate(16, 20)">
+      <!-- Botón Power Interactivo -->
+      <g id="btn-power" class="clickable" transform="translate(16, 20)">
         <rect width="22" height="22" rx="4" fill="#16181c" stroke="#323640" stroke-width="1"/>
-        <circle cx="11" cy="11" r="4.5" fill="none" stroke="#38bdf8" stroke-width="1.2" filter="url(#iceGlow)"/>
-        <line x1="11" y1="5.5" x2="11" y2="10" stroke="#38bdf8" stroke-width="1.2"/>
+        <circle id="power-ring" cx="11" cy="11" r="4.5" fill="none" stroke="#38bdf8" stroke-width="1.2" filter="url(#iceGlow)"/>
+        <line id="power-line" x1="11" y1="5.5" x2="11" y2="10" stroke="#38bdf8" stroke-width="1.2"/>
       </g>
 
       <!-- Jack Auriculares -->
@@ -125,6 +125,7 @@
       <!-- PANTALLA CENTRAL OLED -->
       <g transform="translate(50, 16)">
         <rect width="236" height="86" rx="6" fill="url(#oledScreen)" stroke="#2c3340" stroke-width="1.5"/>
+        <g id="oled-content" style="transition: opacity 0.3s ease;">
         
         <g transform="translate(8, 10)" mask="url(#ledMask)" filter="url(#iceGlow)">
           <rect x="0" y="0" width="5" height="6" fill="url(#hifiLed)" transform="translate(0, 64) scale(1, -1)">
@@ -285,7 +286,7 @@
     }
 
     document.getElementById('btn-play-pause').addEventListener('click', () => {
-      if (!player) return;
+      if (!player || !isPowerOn) return;
       if (player.getPlayerState() === YT.PlayerState.PLAYING) {
         player.pauseVideo();
       } else {
@@ -354,6 +355,35 @@
       e.preventDefault();
       setVolumeLevel(currentVol + (e.deltaY < 0 ? 5 : -5));
     }, { passive: false });
+
+        // Funcionalidad del Botón Power (Encender / Apagar equipo)
+    let isPowerOn = true;
+    const btnPower = document.getElementById('btn-power');
+    const oledContent = document.getElementById('oled-content');
+    const powerRing = document.getElementById('power-ring');
+    const powerLine = document.getElementById('power-line');
+
+    btnPower.addEventListener('click', () => {
+      isPowerOn = !isPowerOn;
+
+      if (isPowerOn) {
+        // Encender equipo
+        oledContent.style.opacity = '1';
+        powerRing.setAttribute('stroke', '#38bdf8');
+        powerLine.setAttribute('stroke', '#38bdf8');
+        document.getElementById('vol-text').style.opacity = '1';
+      } else {
+        // Apagar equipo (Standby)
+        if (player && typeof player.pauseVideo === 'function') {
+          player.pauseVideo();
+        }
+        svg.pauseAnimations();
+        oledContent.style.opacity = '0.06';
+        powerRing.setAttribute('stroke', '#ef4444');
+        powerLine.setAttribute('stroke', '#ef4444');
+        document.getElementById('vol-text').style.opacity = '0.3';
+      }
+    });
   </script>
 </body>
 </html>
