@@ -600,7 +600,6 @@
         player.unMute();
         player.setVolume(currentVol);
       }
-      }
       radioAudio.volume = currentVol / 100;
       const angle = -135 + (currentVol / 100) * 270;
       document.getElementById('knob-rotator').setAttribute('transform', `rotate(${angle})`);
