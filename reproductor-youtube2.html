@@ -336,8 +336,8 @@
 
       <g id="btn-power" class="clickable" transform="translate(16, 18)">
         <rect width="22" height="22" rx="4" fill="#16181c" stroke="#323640" stroke-width="1"/>
-        <circle id="power-ring" cx="11" cy="11" r="4.5" fill="none" stroke="#38bdf8" stroke-width="1.2" filter="url(#iceGlow)"/>
-        <line id="power-line" x1="11" y1="5.5" x2="11" y2="10" stroke="#38bdf8" stroke-width="1.2"/>
+        <circle id="power-ring" cx="11" cy="11" r="4.5" fill="none" stroke="#10b981" stroke-width="1.2" filter="url(#iceGlow)"/>
+        <line id="power-line" x1="11" y1="5.5" x2="11" y2="10" stroke="#10b981" stroke-width="1.2"/>
       </g>
 
       <circle cx="27" cy="84" r="6" fill="#0b0c0e" stroke="#4b505c" stroke-width="1.5"/>
@@ -815,8 +815,8 @@
       if (isPowerOn) {
         allPowerTargets.forEach(el => el.style.opacity = '1');
         statusLeds.forEach(led => led.setAttribute('fill', '#10b981'));
-        powerRing.setAttribute('stroke', '#38bdf8');
-        powerLine.setAttribute('stroke', '#38bdf8');
+        powerRing.setAttribute('stroke', '#10b981');
+        powerLine.setAttribute('stroke', '#10b981');
         if (playPauseBox) playPauseBox.setAttribute('stroke', '#38bdf8');
         setTuningLights(true);
       } else {
