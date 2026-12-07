@@ -1,0 +1,22 @@
+#mininav_body, #mininav {
+  background: linear-gradient(180deg, #1a0c0e 0%, #0b140f 100%) !important;
+  border-bottom: 1px solid #d4af37 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85) !important;
+  position: relative !important;
+  z-index: 10001 !important;
+}
+
+#mininav #mininav-shade {
+  display: none !important;
+}
+
+#mininav td, #mininav div, #mininav span {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #fefce8 !important;
+}
+
+#mininav a, #mininav-userarea a, #mininav .price {
+  color: #facc15 !important;
+  font-weight: 600 !important;
+}
